@@ -18,12 +18,13 @@ class T1CombineResult:
 	to customize code or meta of T1Documents.
 	"""
 
-	__slots__ = 'code', 'meta', 'dps'
+	__slots__ = 'code', 'meta', 'dps', 'body'
 
 	def __init__(self,
 		dps: list[DataPointId],
 		code: None | int = None,
-		meta: None | dict[str, Any] = None
+		meta: None | dict[str, Any] = None,
+		body: None | dict[str, Any] = None,
 	) -> None:
 		"""
 		:param dps: ids of the datapoints to combine
@@ -34,6 +35,7 @@ class T1CombineResult:
 		self.dps = dps
 		self.code = code
 		self.meta = meta
+		self.body = body
 
 
 	def add_meta(self, key, value) -> 'T1CombineResult':
